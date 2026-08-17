@@ -7,7 +7,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <link rel="icon" href="../../CSS/SVGs/Icon-SVG.svg" />
-  <link rel="stylesheet" href="{% static 'Full-File-Css-Styles.css' %}">
+  <link rel="stylesheet" href="{% static 'Full_File_Css_Styles.css' %}">
   <title>Rojan Gallery</title>
 </head>
 
@@ -45,10 +45,10 @@
     class="g-main-container w-full h-auto min-h-[80vh] mt-[-1rem] pt-[5rem] bg-gradient-to-r from-blue-500 to-purple-500 relative">
     <section class="web-page-information w-full h-auto flex flex-row items-center justify-center">
       <ul
-        class="g-information-list w-full bg-[#BDA6CE] shadow-default flex iformation-items-list items-center justify-center gap-4">
+        class="g-information-list w-full bg-rose-500 shadow-default flex iformation-items-list items-center justify-center gap-4">
         <li class="information-item h-full flex flex-col" v-for="(item, index) in galleryViewList">
           <h4
-            class="g-info-title w-full h-[60%] font-[400] OMRTP flex items-end justify-center text-[#F2EAE0] text-shadow-normal information-title-text">
+            class="g-info-title w-full h-[60%] font-normal OMRTP flex items-end justify-center text-[#F2EAE0] text-shadow-normal information-title-text">
             [[ item.title ]]</h4>
           <h3
             class="g-information-value flex-row flex items-center gap-1 font-frank font-[500] justify-center w-full h-[40%] information-value-text text-shadow-normal text-[2.6vw] text-[#F2EAE0]">
@@ -66,7 +66,7 @@
       :style="asideTranslate">
       <div class="g-aside-back-accountimg-section w-[5rem] relative right-0 w-full h-[3rem] pb-3">
         <h3 class="h-[5rem] p-2 pl-5 flex items-center justify-start text-white text-shadow-normal font-600 FMRTP">
-          {{ request.user.username }}</h3>
+          {% if user.is_authenticated %}{{ user.username }}{% else %}Guest{% endif %}</h3>
         <img src="{% static 'SVG/Back-F2EAE0.svg' %}" alt="Back"
           class="w-[3rem] absolute right-2 top-[1rem] hover:scale-[0.95] transition-200 active:rotate-360"
           v-on:click="showMenuAside" />
@@ -111,10 +111,13 @@
           </li>
           <li
             class="w-[90%] h-[8vh] flex items-center justify-center p-2 bg-linear-to-bl from-[#BDA6CE] to-[#9B8EC7] rounded-[0.8rem] mb-6 ml-[5%] shadow-default hover:scale-[0.95] active:from-[#BDA6CE] active:to-[#BDA6CE] transition-200">
-            <img src="{% static 'SVG/About-us-B4D3D9.svg' %}" alt="Loading..."
-              class="g-aside-item-icon h-[60%] flex items-center justify-center" />
-            <h4 class="h-[60%] text-[110%] text-[#B4D3D9] flex items-center justify-center font-frank font-[600] pl-4">
-              About us</h4>
+            <a href="{% url 'about-us' %}" class="w-full h-full flex items-center justify-center flex-row">
+              <img src="{% static 'SVG/About-us-B4D3D9.svg' %}" alt="Loading..."
+                class="g-aside-item-icon h-[60%] flex items-center justify-center" />
+              <h4
+                class="h-[60%] text-[110%] text-[#B4D3D9] flex items-center justify-center font-frank font-[600] pl-4">
+                About us</h4>
+            </a>
           </li>
           <li
             class="w-[90%] h-[8vh] flex items-center justify-center p-2 bg-linear-to-bl from-[#BDA6CE] to-[#9B8EC7] rounded-[0.8rem] mb-6 ml-[5%] shadow-default hover:scale-[0.95] active:from-[#BDA6CE] active:to-[#BDA6CE] transition-200">
@@ -166,7 +169,7 @@
 
   <script src="{% static 'Js/Vue.js/Vue.js' %}"></script>
   <script src="{% static 'Js/zoomLock.js' %}"></script>
-  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
   <script>
     const app = Vue.createApp({
       data() {

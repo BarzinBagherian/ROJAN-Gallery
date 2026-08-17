@@ -42,13 +42,13 @@
     </section>
   </header>
   <main
-    class="g-main-container w-full h-auto min-h-[80vh] mt-[-1rem] pt-[5rem] bg-gradient-to-r from-blue-500 to-purple-500 relative">
+    class="g-main-container w-full h-auto min-h-[80vh] mt-[-1rem] pt-[5rem] bg-gradient-to-r from-fuchsia-400 to-violet-400 relative">
     <section class="web-page-information w-full h-auto flex flex-row items-center justify-center">
       <ul
-        class="g-information-list w-full bg-[#BDA6CE] shadow-default flex iformation-items-list items-center justify-center gap-4">
+        class="g-information-list w-full bg-pink-500 shadow-default flex iformation-items-list items-center justify-center gap-4">
         <li class="information-item h-full flex flex-col" v-for="(item, index) in galleryViewList">
           <h4
-            class="g-info-title w-full h-[60%] font-[400] OMRTP flex items-end justify-center text-[#F2EAE0] text-shadow-normal information-title-text">
+            class="g-info-title w-full h-[60%] font-normal OMRTP flex items-end justify-center text-[#F2EAE0] text-shadow-normal information-title-text">
             [[ item.title ]]</h4>
           <h3
             class="g-information-value flex-row flex items-center gap-1 font-frank font-[500] justify-center w-full h-[40%] information-value-text text-shadow-normal text-[2.6vw] text-[#F2EAE0]">
@@ -62,62 +62,65 @@
       :id="translateNav"></nav>
 
     <aside
-      class="g-aside-section h-[92vh] shadow-reverse z-[600] fixed bottom-0 flex items-center justify-start flex-col rounded-tr-[1rem] rounded-br-[1rem] left-0 transition-200 bg-[#9B8EC7]"
+      class="g-aside-section h-[92vh] shadow-reverse z-[600] fixed bottom-0 flex items-center justify-start flex-col rounded-tr-[1rem] rounded-br-[1rem] left-0 transition-200 bg-purple-400 "
       :style="asideTranslate">
       <div class="g-aside-back-accountimg-section w-[5rem] relative right-0 w-full h-[3rem] pb-3">
         <h3 class="h-[5rem] p-2 pl-5 flex items-center justify-start text-white text-shadow-normal font-600 FMRTP">
-          {{ request.user.username }}</h3>
+          {% if user.is_authenticated %}{{ user.username }}{% else %}Guest{% endif %}</h3>
         <img src="{% static 'SVG/Back-F2EAE0.svg' %}" alt="Back"
-          class="w-[3rem] absolute right-2 top-[1rem] hover:scale-[0.95] transition-200 active:rotate-360"
+          class="w-[3rem] absolute right-2 top-[1rem] hover:scale-[0.95] transition-200 active:rotate-180"
           v-on:click="showMenuAside" />
       </div>
       <hr class="g-aside-header-hr w-[80%] mt-7 mb-3" />
       <div class="g-aside-options-list w-full rounded-[1rem]" style="height: calc(82vh - 3rem);">
         <ul class="g-aside-list w-full h-full pt-6 pb-6">
           <li
-            class="w-[90%] h-[8vh] flex items-center justify-center p-2 bg-linear-to-bl from-[#BDA6CE] to-[#9B8EC7] rounded-[0.8rem] mb-6 ml-[5%] shadow-default hover:scale-[0.95] active:from-[#BDA6CE] active:to-[#BDA6CE] transition-200">
+            class="w-[90%] h-[8vh] flex items-center justify-center p-2 bg-gradient-to-bl from-fuchsia-400 to-violet-400 rounded-[0.8rem] mb-6 ml-[5%] shadow-default hover:scale-[0.95] active:from-[#BDA6CE] active:to-[#BDA6CE] transition-200">
             <img src="{% static 'SVG/Login-B4D3D9.svg' %}" alt="Loading..."
               class="g-aside-item-icon h-[60%] flex items-center justify-center" />
             <h4 class="h-[60%] text-[110%] text-[#B4D3D9] flex items-center justify-center font-frank font-[600] pl-4">
               Signin OR Login</h4>
           </li>
           <li
-            class="w-[90%] h-[8vh] flex items-center justify-center p-2 bg-linear-to-bl from-[#BDA6CE] to-[#9B8EC7] rounded-[0.8rem] mb-6 ml-[5%] shadow-default hover:scale-[0.95] active:from-[#BDA6CE] active:to-[#BDA6CE] transition-200">
+            class="w-[90%] h-[8vh] flex items-center justify-center p-2 bg-gradient-to-bl from-fuchsia-400 to-violet-400 rounded-[0.8rem] mb-6 ml-[5%] shadow-default hover:scale-[0.95] active:from-[#BDA6CE] active:to-[#BDA6CE] transition-200">
             <img src="{% static 'SVG/Dashboard-B4D3D9.svg' %}" alt="Loading..."
               class="g-aside-item-icon h-[60%] flex items-center justify-center" />
             <h4 class="h-[60%] text-[110%] text-[#B4D3D9] flex items-center justify-center font-frank font-[600] pl-4">
               dashboard</h4>
           </li>
           <li
-            class="w-[90%] h-[8vh] flex items-center justify-center p-2 bg-linear-to-bl from-[#BDA6CE] to-[#9B8EC7] rounded-[0.8rem] mb-6 ml-[5%] shadow-default hover:scale-[0.95] active:from-[#BDA6CE] active:to-[#BDA6CE] transition-200">
+            class="w-[90%] h-[8vh] flex items-center justify-center p-2 bg-gradient-to-bl from-fuchsia-400 to-violet-400 rounded-[0.8rem] mb-6 ml-[5%] shadow-default hover:scale-[0.95] active:from-[#BDA6CE] active:to-[#BDA6CE] transition-200">
             <img src="{% static 'SVG/Date-B4D3D9.svg' %}" alt="Loading..."
               class="g-aside-item-icon h-[60%] flex items-center justify-center" />
             <h4 class="h-[60%] text-[110%] text-[#B4D3D9] flex items-center justify-center font-frank font-[600] pl-4">
               Date</h4>
           </li>
           <li
-            class="w-[90%] h-[8vh] flex items-center justify-center p-2 bg-linear-to-bl from-[#BDA6CE] to-[#9B8EC7] rounded-[0.8rem] mb-6 ml-[5%] shadow-default hover:scale-[0.95] active:from-[#BDA6CE] active:to-[#BDA6CE] transition-200">
+            class="w-[90%] h-[8vh] flex items-center justify-center p-2 bg-gradient-to-bl from-fuchsia-400 to-violet-400 rounded-[0.8rem] mb-6 ml-[5%] shadow-default hover:scale-[0.95] active:from-[#BDA6CE] active:to-[#BDA6CE] transition-200">
             <img src="{% static 'SVG/Filter-B4D3D9.svg' %}" alt="Loading..."
               class="g-aside-item-icon h-[60%] flex items-center justify-center" />
             <h4 class="h-[60%] text-[110%] text-[#B4D3D9] flex items-center justify-center font-frank font-[600] pl-4">
               Filter</h4>
           </li>
           <li
-            class="w-[90%] h-[8vh] flex items-center justify-center p-2 bg-linear-to-bl from-[#BDA6CE] to-[#9B8EC7] rounded-[0.8rem] mb-6 ml-[5%] shadow-default hover:scale-[0.95] active:from-[#BDA6CE] active:to-[#BDA6CE] transition-200">
+            class="w-[90%] h-[8vh] flex items-center justify-center p-2 bg-gradient-to-bl from-fuchsia-400 to-violet-400 rounded-[0.8rem] mb-6 ml-[5%] shadow-default hover:scale-[0.95] active:from-[#BDA6CE] active:to-[#BDA6CE] transition-200">
             <img src="{% static 'SVG/Artist-B4D3D9.svg' %}" alt="Loading..."
               class="g-aside-item-icon h-[60%] flex items-center justify-center" />
             <h4 class="h-[60%] text-[110%] text-[#B4D3D9] flex items-center justify-center font-frank font-[600] pl-4">
               Artists</h4>
           </li>
           <li
-            class="w-[90%] h-[8vh] flex items-center justify-center p-2 bg-linear-to-bl from-[#BDA6CE] to-[#9B8EC7] rounded-[0.8rem] mb-6 ml-[5%] shadow-default hover:scale-[0.95] active:from-[#BDA6CE] active:to-[#BDA6CE] transition-200">
-            <img src="{% static 'SVG/About-us-B4D3D9.svg' %}" alt="Loading..."
-              class="g-aside-item-icon h-[60%] flex items-center justify-center" />
-            <h4 class="h-[60%] text-[110%] text-[#B4D3D9] flex items-center justify-center font-frank font-[600] pl-4">
-              About us</h4>
+            class="w-[90%] h-[8vh] flex items-center justify-center p-2 bg-gradient-to-bl from-fuchsia-400 to-violet-400 rounded-[0.8rem] mb-6 ml-[5%] shadow-default hover:scale-[0.95] active:from-[#BDA6CE] active:to-[#BDA6CE] transition-200">
+            <a href="{% url 'about-us' %}" class="w-full h-full flex items-center justify-center flex-row">
+              <img src="{% static 'SVG/About-us-B4D3D9.svg' %}" alt="Loading..."
+                class="g-aside-item-icon h-[60%] flex items-center justify-center" />
+              <h4
+                class="h-[60%] text-[110%] text-[#B4D3D9] flex items-center justify-center font-frank font-[600] pl-4">
+                About us</h4>
+            </a>
           </li>
           <li
-            class="w-[90%] h-[8vh] flex items-center justify-center p-2 bg-linear-to-bl from-[#BDA6CE] to-[#9B8EC7] rounded-[0.8rem] mb-6 ml-[5%] shadow-default hover:scale-[0.95] active:from-[#BDA6CE] active:to-[#BDA6CE] transition-200">
+            class="w-[90%] h-[8vh] flex items-center justify-center p-2 bg-gradient-to-bl from-fuchsia-400 to-violet-400 rounded-[0.8rem] mb-6 ml-[5%] shadow-default hover:scale-[0.95] active:from-[#BDA6CE] active:to-[#BDA6CE] transition-200">
             <img src="{% static 'SVG/Privacy-B4D3D9.svg' %}" alt="Loading..."
               class="g-aside-item-icon h-[60%] flex items-center justify-center" />
             <h4 class="h-[60%] text-[110%] text-[#B4D3D9] flex items-center justify-center font-frank font-[600] pl-4">
@@ -133,27 +136,30 @@
           <figure class="relative FIGURE">
             <img :src="item.src" alt="Loading..." class="w-full rounded-[0.5rem]" />
             <figcaption class="absolute flex flex-col top-0 left-0 w-full h-full FIG transition-200">
-              <div class="g-item-name-artist-name-box z-[150] p-1 flex gap-5 flex-row items-center justify-center">
+              <div
+                class="g-item-name-artist-name-box z-[150] p-1 flex gap-5 flex-row items-center justify-start pl-2 pt-2 relative">
                 <h5 class="text-white FIGCAPTEXT font-[600] font-frank text-shadow-normal">Name : [[ item.name ]]</h5>
                 <h5 class="text-white FIGCAPTEXT font-[600] font-frank text-shadow-normal">
                   Artist :
                   [[ item.artist ]]
                 </h5>
                 <img :src="item.artistAvatar" alt="Avatar"
-                  class="w-[3rem] h-[3rem] rounded-[50%] g-artist-avatar-hovering shadow-default rounded-bl-[0.3rem] border-[1px] border-[#999a] AVT" />
+                  class="w-[3rem] h-[3rem] rounded-[1rem] absolute right-2 top-2 rounded-tr-[5px] g-artist-avatar-hovering shadow-default border-[1px] border-[#999a] AVT" />
               </div>
               <div class="download-box-g-item">
               </div>
               <div
                 class="g-item-view-date absolute z-[150] bottom-0 h-[20%] w-full flex gap-5 flex-row items-end p-1 justify-start">
-                <h5 class="text-white FIGCAPTEXT font-[600] font-frank text-shadow-normal">
+                <h5 class="text-white FIGCAPTEXT font-[600] font-frank text-shadow-normal pl-2 pb-2">
                   View :
                   [[ item.view ]]
                 </h5>
-                <h5 class="text-white FIGCAPTEXT font-[600] font-frank text-shadow-normal">Date : [[ item.date ]]</h5>
+                <h5 class="text-white FIGCAPTEXT font-[600] font-frank text-shadow-normal pb-2 pl-1">Date : [[ item.date
+                  ]]
+                </h5>
                 <a href="Edit.html" class="flex flex-row items-center justify-center gap-0 absolute right-1">
-                  <p class="text-white font-extrabold font-SANS text-shadow-normal">Edit</p>
-                  <span>&#9999;</span>
+                  <p class="text-white font-extrabold font-SANS text-shadow-normal pr-2 pb-2 pl-3"></p>
+                  <span class=" mr-2 mb-2 ml-3">&#9999;</span>
                 </a>
               </div>
               <div class="shadow w-full h-[100%] bg-[#000a] absolute top-0 right-0 z-[15]"></div>
@@ -168,7 +174,7 @@
   </main>
 
   <script src="{% static 'Js/Vue.js/Vue.js' %}"></script>
-  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
   <script src="{% static 'Js/zoomLock.js' %}"></script>
   <script>
     const app = Vue.createApp({

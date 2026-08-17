@@ -1,6 +1,7 @@
 from django.shortcuts import render, redirect
 from django.contrib.auth import authenticate, login as auth_login
 from django.contrib.auth import get_user_model
+from django.contrib.auth.decorators import login_required
 
 User = get_user_model()
 
@@ -48,10 +49,12 @@ def signup_view(request):
     return redirect('login')
 
 
+@login_required(login_url='login')
 def admin_page(request):
     return render(request, 'admin_user_page.html')
 
 
+@login_required(login_url='login')
 def user_page(request):
     return render(request, 'normal_user_page.html')
 
@@ -62,3 +65,6 @@ def landing(request):
         'user': request.user,
     }
     return render(request, 'landing_page.html', context)
+
+def aboutUs(request) :
+        return render(request, "Options/About-us.html")

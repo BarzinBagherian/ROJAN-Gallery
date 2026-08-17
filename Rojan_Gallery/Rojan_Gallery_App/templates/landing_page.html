@@ -6,8 +6,8 @@
 <head>
          <meta charset="UTF-8">
          <meta name="viewport" content="width=device-width, initial-scale=1.0">
-         <link rel="icon" href="../CSS/SVGs/LandingPage.ico">
-         <link rel="stylesheet" href="{% static 'Full-File-Css-Styles.css' %}">
+         <link rel="icon" href="{% static 'SVG/LandingPage.ico' %}" />
+         <link rel="stylesheet" href="{% static 'Full_File_Css_Styles.css' %}">
          <title>Welcom to ROJAN Gallery</title>
 </head>
 
@@ -76,7 +76,8 @@
 
 
          <script src="{% static 'Js/Vue.js/Vue.js' %}"></script>
-         <script src="https://cdn.tailwindcss.com"></script>
+         <script src="{% static 'Js/zoomlock.js' %}"></script>
+         <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
          <script>
                   const optionList = Vue.createApp({
                            data() {

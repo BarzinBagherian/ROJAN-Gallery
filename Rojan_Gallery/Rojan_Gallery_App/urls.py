@@ -9,4 +9,5 @@ urlpatterns = [
     path('signup/', views.signup_view, name='signup'),
     path('admin-page/', views.admin_page, name='admin_page'),
     path('user-page/', views.user_page, name='user_page'),
+    path("about-us/", views.aboutUs, name="about-us"),
 ]+ static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
